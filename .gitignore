@@ -25,6 +25,8 @@ override.tf.json
 *_override.tf.json
 .terraform.lock.hcl
 backend.hcl
+local.tfvars
+*.auto.tfvars
 crash.log
 tfplan
 

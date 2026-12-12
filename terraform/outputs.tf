@@ -62,3 +62,43 @@ output "blue_asg_name" {
   description = "Initial Blue Auto Scaling Group name"
   value       = aws_autoscaling_group.blue.name
 }
+
+output "artifact_bucket_name" {
+  description = "Versioned S3 bucket storing CodePipeline and CodeBuild artifacts"
+  value       = aws_s3_bucket.artifacts.bucket
+}
+
+output "github_connection_arn" {
+  description = "AWS CodeConnections ARN (authorize OAuth once in AWS Console)"
+  value       = aws_codestarconnections_connection.github.arn
+}
+
+output "codebuild_project_name" {
+  description = "AWS CodeBuild project name"
+  value       = aws_codebuild_project.app.name
+}
+
+output "codedeploy_app_name" {
+  description = "AWS CodeDeploy application name"
+  value       = aws_codedeploy_app.app.name
+}
+
+output "codedeploy_deployment_group" {
+  description = "AWS CodeDeploy Blue-Green deployment group name"
+  value       = aws_codedeploy_deployment_group.app.deployment_group_name
+}
+
+output "codepipeline_name" {
+  description = "AWS CodePipeline name"
+  value       = aws_codepipeline.app.name
+}
+
+output "cloudwatch_dashboard_name" {
+  description = "CloudWatch observability dashboard name"
+  value       = aws_cloudwatch_dashboard.main.dashboard_name
+}
+
+output "alerts_sns_topic_arn" {
+  description = "SNS topic ARN for CloudWatch alarms and deployment failure alerts"
+  value       = aws_sns_topic.alerts.arn
+}

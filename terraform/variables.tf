@@ -90,3 +90,27 @@ variable "asg_desired_capacity" {
   type        = number
   default     = 1
 }
+
+variable "github_repo" {
+  description = "GitHub repository in owner/repo format"
+  type        = string
+  default     = "akg-tech/blue-green-cicd"
+}
+
+variable "github_branch" {
+  description = "GitHub branch that triggers the production CI/CD pipeline"
+  type        = string
+  default     = "main"
+}
+
+variable "alert_email" {
+  description = "Email address for SNS manual approval and CloudWatch alarm notifications"
+  type        = string
+  default     = "alerts@example.com"
+}
+
+variable "termination_wait_minutes" {
+  description = "Minutes to keep old Blue instances alive after Green cutover before terminating"
+  type        = number
+  default     = 5
+}
