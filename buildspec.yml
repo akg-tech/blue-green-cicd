@@ -1,0 +1,40 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.12
+    commands:
+      - echo "=== Installing build, test, and DevSecOps scanning dependencies ==="
+      - python --version
+      - python -m pip install --upgrade pip
+      - pip install -r application/requirements-dev.txt
+
+  pre_build:
+    commands:
+      - echo "=== Running code quality linting (flake8) ==="
+      - flake8 application/ --max-line-length=100
+      - echo "=== Running static security analysis (bandit) ==="
+      - bandit -r application/app.py
+      - echo "=== Running unit tests (pytest) ==="
+      - pytest -v application/tests/
+
+  build:
+    commands:
+      - echo "=== Validating CodeDeploy configuration and Bash scripts ==="
+      - test -f appspec.yml
+      - bash -n scripts/stop_application.sh
+      - bash -n scripts/install_dependencies.sh
+      - bash -n scripts/start_application.sh
+      - bash -n scripts/validate_application.sh
+      - echo "Build and validation succeeded on $(date -u)"
+
+artifacts:
+  files:
+    - appspec.yml
+    - application/app.py
+    - application/requirements.txt
+    - application/templates/**/*
+    - application/static/**/*
+    - scripts/**/*
+  discard-paths: no

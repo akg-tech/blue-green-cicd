@@ -1,0 +1,43 @@
+version: 0.0
+os: linux
+
+files:
+  - source: /application
+    destination: /opt/novacloud-app
+
+file_exists_behavior: OVERWRITE
+
+permissions:
+  - object: /opt/novacloud-app
+    owner: novacloud
+    group: novacloud
+    mode: "0755"
+    type:
+      - directory
+  - object: /opt/novacloud-app
+    pattern: "**"
+    owner: novacloud
+    group: novacloud
+    type:
+      - file
+
+hooks:
+  ApplicationStop:
+    - location: scripts/stop_application.sh
+      timeout: 60
+      runas: root
+
+  AfterInstall:
+    - location: scripts/install_dependencies.sh
+      timeout: 300
+      runas: root
+
+  ApplicationStart:
+    - location: scripts/start_application.sh
+      timeout: 120
+      runas: root
+
+  ValidateService:
+    - location: scripts/validate_application.sh
+      timeout: 120
+      runas: root
