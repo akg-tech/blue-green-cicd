@@ -1,5 +1,7 @@
 """NovaCloud Web Application - Blue-Green CI/CD Demo App."""
 
+from __future__ import annotations
+
 from datetime import datetime, timezone
 from functools import lru_cache
 import http.client

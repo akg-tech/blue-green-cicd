@@ -42,3 +42,23 @@ output "nat_mode" {
   description = "Active private subnet outbound NAT mode"
   value       = var.nat_mode
 }
+
+output "alb_dns_name" {
+  description = "Public DNS endpoint of the Application Load Balancer"
+  value       = aws_lb.main.dns_name
+}
+
+output "alb_url" {
+  description = "Public HTTP URL of the deployed web application"
+  value       = "http://${aws_lb.main.dns_name}"
+}
+
+output "alb_target_group_arn" {
+  description = "ARN of the ALB target group"
+  value       = aws_lb_target_group.app.arn
+}
+
+output "blue_asg_name" {
+  description = "Initial Blue Auto Scaling Group name"
+  value       = aws_autoscaling_group.blue.name
+}
