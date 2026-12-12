@@ -1,11 +1,5 @@
 """Unit tests for the NovaCloud Blue-Green Flask application."""
 
-import sys
-from pathlib import Path
-
-# Ensure application/ is importable whether pytest runs from repo root or application/
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
 from app import create_app
 
 
