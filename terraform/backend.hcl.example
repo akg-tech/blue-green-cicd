@@ -1,0 +1,5 @@
+bucket       = "YOUR_BOOTSTRAP_STATE_BUCKET_NAME"
+key          = "blue-green-cicd/terraform.tfstate"
+region       = "ap-southeast-2"
+encrypt      = true
+use_lockfile = true

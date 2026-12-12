@@ -1,0 +1,5 @@
+project_name  = "novacloud-bg"
+environment   = "dev"
+aws_region    = "ap-southeast-2"
+nat_mode      = "instance"
+instance_type = "t3.micro"
