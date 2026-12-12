@@ -1,4 +1,4 @@
-"""Pytest configuration ensuring the application package is importable from any working directory."""
+"""Pytest configuration ensuring the application module is importable."""
 
 import sys
 from pathlib import Path
