@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ app_name }} | v{{ app_version }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="theme-{{ app_theme }}">
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div class="brand">
+                <span class="brand-dot"></span>
+                <span class="brand-name">{{ app_name }}</span>
+            </div>
+            <div class="badges">
+                <span class="badge badge-version">v{{ app_version }}</span>
+                <span class="badge badge-status">{{ health_status }}</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero-card">
+            <p class="eyebrow">AWS BLUE-GREEN CI/CD PRODUCTION DEPLOYMENT</p>
+            <h1>{{ release_title }}</h1>
+            <p class="subtitle">{{ release_notes }}</p>
+            <div class="hero-meta">
+                <span>Environment: <strong>{{ deploy_env | upper }}</strong></span>
+                <span>Active Theme: <strong>{{ app_theme | upper }}</strong></span>
+            </div>
+        </section>
+
+        <section class="grid">
+            <article class="info-card">
+                <h2>Deployment Version</h2>
+                <p class="metric">v{{ app_version }}</p>
+                <p class="hint">Served directly from the active Auto Scaling Group behind ALB.</p>
+            </article>
+
+            <article class="info-card">
+                <h2>EC2 Instance / Host</h2>
+                <p class="metric mono">{{ instance_id }}</p>
+                <p class="hint">Hostname: <span class="mono">{{ hostname }}</span></p>
+            </article>
+
+            <article class="info-card">
+                <h2>Availability Zone</h2>
+                <p class="metric">{{ availability_zone }}</p>
+                <p class="hint">Multi-AZ private subnet architecture.</p>
+            </article>
+
+            <article class="info-card">
+                <h2>Service Health</h2>
+                <p class="metric status-ok">{{ health_status }}</p>
+                <p class="hint">Checked at <code>/health</code> &bull; Python {{ python_version }}</p>
+            </article>
+        </section>
+
+        <section class="feature-card">
+            <h2>Release Feature Highlight — Version {{ app_version }}</h2>
+            <p>
+                Traffic is currently routed via the <strong>Application Load Balancer</strong>.
+                During a release, AWS CodeDeploy provisions a parallel environment, validates
+                <code>/health</code>, and shifts production traffic with zero downtime.
+            </p>
+            <p class="timestamp">Rendered at: {{ timestamp }}</p>
+        </section>
+    </main>
+</body>
+</html>

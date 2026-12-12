@@ -1,0 +1,8 @@
+# Ensure consistent LF line endings so Linux EC2 scripts and YAML never fail with CRLF (\r) issues on Windows
+* text=auto eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.py text eol=lf
+*.tf text eol=lf
+*.tfvars text eol=lf
