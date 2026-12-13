@@ -59,6 +59,14 @@
 
         <section class="feature-card">
             <h2>Release Feature Highlight — Version {{ app_version }}</h2>
+            {% if app_version.startswith("2.") %}
+            <div class="feature-pills">
+                <span class="pill">New Dashboard UI (v2.0)</span>
+                <span class="pill">Green Fleet Active</span>
+                <span class="pill">Zero-Downtime ALB Cutover</span>
+                <span class="pill">Auto-Rollback Guard Enabled</span>
+            </div>
+            {% endif %}
             <p>
                 Traffic is currently routed via the <strong>Application Load Balancer</strong>.
                 During a release, AWS CodeDeploy provisions a parallel environment, validates

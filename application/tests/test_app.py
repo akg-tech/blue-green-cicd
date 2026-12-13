@@ -13,8 +13,8 @@ def test_homepage_returns_200_and_version():
 
     assert response.status_code == 200
     assert "NovaCloud Platform" in html
-    assert "v1.0.0" in html
-    assert "Welcome to NovaCloud" in html
+    assert "v2.0.0" in html
+    assert "New Dashboard Released" in html
 
 
 def test_health_endpoint_returns_healthy_json():
@@ -27,7 +27,7 @@ def test_health_endpoint_returns_healthy_json():
 
     assert response.status_code == 200
     assert payload["status"] == "healthy"
-    assert payload["version"] == "1.0.0"
+    assert payload["version"] == "2.0.0"
     assert "hostname" in payload
     assert "timestamp" in payload
 
@@ -36,9 +36,9 @@ def test_api_info_endpoint_returns_metadata():
     """Metadata API should return complete deployment environment fields."""
     flask_app = create_app(
         {
-            "APP_VERSION": "2.0.0",
-            "APP_THEME": "green",
-            "RELEASE_TITLE": "Welcome to NovaCloud — New Dashboard Released",
+            "APP_VERSION": "1.0.0",
+            "APP_THEME": "blue",
+            "RELEASE_TITLE": "Welcome to NovaCloud — Original Release",
         }
     )
     client = flask_app.test_client()
@@ -47,8 +47,8 @@ def test_api_info_endpoint_returns_metadata():
     payload = response.get_json()
 
     assert response.status_code == 200
-    assert payload["version"] == "2.0.0"
-    assert payload["theme"] == "green"
+    assert payload["version"] == "1.0.0"
+    assert payload["theme"] == "blue"
     assert payload["status"] == "healthy"
     assert "instance_id" in payload
     assert "availability_zone" in payload

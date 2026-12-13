@@ -13,13 +13,13 @@ from flask import Flask, jsonify, render_template
 
 DEFAULT_CONFIG = {
     "APP_NAME": "NovaCloud Platform",
-    "APP_VERSION": "1.0.0",
-    "RELEASE_TITLE": "Welcome to NovaCloud — Original Release",
+    "APP_VERSION": "2.0.0",
+    "RELEASE_TITLE": "Welcome to NovaCloud — New Dashboard Released",
     "RELEASE_NOTES": (
-        "Baseline production release running behind AWS Application Load Balancer "
-        "with Blue-Green deployment readiness."
+        "Green fleet release with redesigned telemetry dashboard, CloudWatch live log "
+        "streaming, and automated zero-downtime ALB cutover via AWS CodeDeploy."
     ),
-    "APP_THEME": "blue",
+    "APP_THEME": "green",
     "DEPLOY_ENV": "production",
 }
 
