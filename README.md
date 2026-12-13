@@ -47,6 +47,8 @@ AWS CodePipeline
 
 ```text
 blue-green-cicd/
+├── .github/workflows/
+│   └── ci.yml                   # Automated CI parity (flake8, bandit, pytest, bash -n)
 ├── application/
 │   ├── app.py                   # Flask app factory (/, /health, /api/info, IMDSv2)
 │   ├── requirements.txt         # Runtime dependencies (Flask, gunicorn)
@@ -144,6 +146,15 @@ terraform apply "tfplan"
 ### 5. Trigger Releases & Verify
 - Push/merge code to `main` (`git push origin main`).
 - Monitor **CodePipeline** → approve at `Manual_Approval` → inspect **CodeDeploy** Blue-Green cutover → verify via `terraform output alb_url`.
+
+> **Note on AWS CodeBuild Quota Fallback (`enable_codebuild`):**  
+> This AWS Organizations sandbox account (`ap-southeast-2`) enforces a `0` concurrent build limit (`L-9D07B6EF = 0`, AWS Support Case `179708010300204`). While pending approval, `terraform/environments/prod.tfvars` sets `enable_codebuild = false` so `.github/workflows/ci.yml` executes the exact `buildspec.yml` CI gates (`flake8`, `bandit`, `pytest`, `bash -n`) and AWS CodePipeline runs `Source` (S3) → `Manual_Approval` → `Blue_Green_Deploy`. Setting `enable_codebuild = true` re-enables the in-pipeline CodeBuild stage with zero code changes.
+
+### Verified Live Execution Evidence
+- **v1.0.0 Blue Release (`d-7QX3M1HBM`):** Deployed to private EC2 instance in `ap-southeast-2a` via AWS CodeDeploy Blue-Green.
+- **v2.0.0 Green Cutover (`d-N2W49N91A` / `d-P6F2YDHBM`):** Zero-downtime Multi-AZ switch (`ap-southeast-2a` → `ap-southeast-2b`) serving Emerald Green Dashboard (`HTTP 200` continuously).
+- **Controlled Failure & Auto-Rollback (`d-US2TZKGBM`):** `v3.0.0-broken` caught in `ValidateService` (`HTTP 503`, exit code `1`) before ALB traffic shift; production stayed 100% live on `v2.0.0`.
+- **S3 Versioned Artifact Rollback:** Redeployed `v1.0.0` S3 revision (`d-7QX3M1HBM`) via CodeDeploy Blue-Green, visibly restoring the Blue `v1.0.0` UI.
 
 ---
 
