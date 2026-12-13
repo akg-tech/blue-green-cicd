@@ -9,7 +9,7 @@ echo "[ValidateService] Verifying application health at ${HEALTH_URL}..."
 
 for attempt in $(seq 1 "${MAX_RETRIES}"); do
   HTTP_CODE=$(curl -s -o /tmp/health_response.json -w "%{http_code}" "${HEALTH_URL}" || echo "000")
-  if [ "${HTTP_CODE}" = "200" ] && grep -Eq '"status"[[:space:]]*:[[:space:]]*"healthy"' /tmp/health_response.json; then
+  if [ "${HTTP_CODE}" = "200" ] && grep -Eq '"status"[[:space:]]*:[[:space:]]*"healthy"' /tmp/health_response.json && ! grep -q '0\.9\.0-bootstrap' /tmp/health_response.json; then
     echo "[ValidateService] Health check PASSED on attempt ${attempt}:"
     cat /tmp/health_response.json
     echo ""

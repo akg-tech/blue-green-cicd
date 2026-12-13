@@ -39,19 +39,11 @@ set -euxo pipefail
 dnf install -y ruby wget python3.12 amazon-cloudwatch-agent
 python3.12 -m ensurepip --upgrade || dnf install -y python3.12-pip
 
-# 2. Install and start AWS CodeDeploy Agent
-cd /tmp
-wget -q "https://aws-codedeploy-${var.aws_region}.s3.${var.aws_region}.amazonaws.com/latest/install" -O install
-chmod +x ./install
-./install auto
-systemctl enable codedeploy-agent
-systemctl start codedeploy-agent
-
-# 3. Create dedicated non-root application user and directories
+# 2. Create dedicated non-root application user and directories
 id -u novacloud &>/dev/null || useradd --system --home /opt/novacloud-app --shell /sbin/nologin novacloud
 mkdir -p /opt/novacloud-app /var/log/novacloud
 
-# 4. Install initial baseline Flask + Gunicorn so ALB health checks pass immediately
+# 3. Install initial baseline Flask + Gunicorn so ALB health checks pass immediately
 python3.12 -m venv /opt/novacloud-app/venv
 /opt/novacloud-app/venv/bin/pip install --no-cache-dir Flask==3.1.0 gunicorn==23.0.0
 
@@ -97,6 +89,14 @@ UNIT
 systemctl daemon-reload
 systemctl enable novacloud
 systemctl start novacloud
+
+# 4. Install and start AWS CodeDeploy Agent LAST so user_data never races with CodeDeploy hooks
+cd /tmp
+wget -q "https://aws-codedeploy-${var.aws_region}.s3.${var.aws_region}.amazonaws.com/latest/install" -O install
+chmod +x ./install
+./install auto
+systemctl enable codedeploy-agent
+systemctl start codedeploy-agent
 EOF
   )
 

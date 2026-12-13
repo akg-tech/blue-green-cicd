@@ -1,8 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
-echo "[ApplicationStart] Starting novacloud.service..."
-systemctl start novacloud
+echo "[ApplicationStart] Starting or restarting novacloud.service..."
+systemctl restart novacloud
 sleep 2
 
 if ! systemctl is-active --quiet novacloud; then
