@@ -114,3 +114,9 @@ variable "termination_wait_minutes" {
   type        = number
   default     = 5
 }
+
+variable "enable_codebuild" {
+  description = "Include CodeBuild stage inside CodePipeline (set false while account CodeBuild quota L-9D07B6EF is 0)"
+  type        = bool
+  default     = true
+}

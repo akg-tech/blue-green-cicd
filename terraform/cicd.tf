@@ -198,20 +198,23 @@ resource "aws_codepipeline" "app" {
     }
   }
 
-  stage {
-    name = "Build_and_Test"
+  dynamic "stage" {
+    for_each = var.enable_codebuild ? [1] : []
+    content {
+      name = "Build_and_Test"
 
-    action {
-      name             = "CodeBuild_Test_Package"
-      category         = "Build"
-      owner            = "AWS"
-      provider         = "CodeBuild"
-      version          = "1"
-      input_artifacts  = ["source_output"]
-      output_artifacts = ["build_output"]
+      action {
+        name             = "CodeBuild_Test_Package"
+        category         = "Build"
+        owner            = "AWS"
+        provider         = "CodeBuild"
+        version          = "1"
+        input_artifacts  = ["source_output"]
+        output_artifacts = ["build_output"]
 
-      configuration = {
-        ProjectName = aws_codebuild_project.app.name
+        configuration = {
+          ProjectName = aws_codebuild_project.app.name
+        }
       }
     }
   }
@@ -228,7 +231,7 @@ resource "aws_codepipeline" "app" {
 
       configuration = {
         NotificationArn = aws_sns_topic.approvals.arn
-        CustomData      = "Verify CodeBuild unit tests and Bandit security scan passed before releasing to Green production fleet."
+        CustomData      = "Verify CI unit tests and Bandit security scan passed before releasing to Green production fleet."
       }
     }
   }
@@ -242,7 +245,7 @@ resource "aws_codepipeline" "app" {
       owner           = "AWS"
       provider        = "CodeDeploy"
       version         = "1"
-      input_artifacts = ["build_output"]
+      input_artifacts = var.enable_codebuild ? ["build_output"] : ["source_output"]
 
       configuration = {
         ApplicationName     = aws_codedeploy_app.app.name
