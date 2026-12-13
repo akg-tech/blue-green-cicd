@@ -13,11 +13,11 @@ from flask import Flask, jsonify, render_template
 
 DEFAULT_CONFIG = {
     "APP_NAME": "NovaCloud Platform",
-    "APP_VERSION": "3.0.0-broken",
-    "RELEASE_TITLE": "Welcome to NovaCloud — v3.0.0 Broken Release Test",
+    "APP_VERSION": "2.0.0",
+    "RELEASE_TITLE": "Welcome to NovaCloud — New Dashboard Released",
     "RELEASE_NOTES": (
-        "Controlled faulty release designed to fail EC2 ValidateService health checks "
-        "before ALB cutover and trigger CodeDeploy automatic rollback."
+        "Green fleet release with redesigned telemetry dashboard, CloudWatch live log "
+        "streaming, and automated zero-downtime ALB cutover via AWS CodeDeploy."
     ),
     "APP_THEME": "green",
     "DEPLOY_ENV": "production",
@@ -100,24 +100,6 @@ def create_app(test_config: dict | None = None) -> Flask:
     @app.route("/health")
     def health():
         """Lightweight health check endpoint for ALB and CodeDeploy ValidateService."""
-        ec2_meta = get_ec2_metadata()
-        # Controlled failure only on real EC2 instances to demonstrate CodeDeploy auto-rollback
-        if (
-            app.config["APP_VERSION"].endswith("-broken")
-            and ec2_meta["instance_id"].startswith("i-")
-        ):
-            return (
-                jsonify(
-                    {
-                        "status": "unhealthy",
-                        "reason": "Simulated production dependency failure in v3.0.0-broken",
-                        "app": app.config["APP_NAME"],
-                        "version": app.config["APP_VERSION"],
-                        "instance_id": ec2_meta["instance_id"],
-                    }
-                ),
-                503,
-            )
         return (
             jsonify(
                 {

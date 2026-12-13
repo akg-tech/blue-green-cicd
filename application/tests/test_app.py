@@ -13,8 +13,8 @@ def test_homepage_returns_200_and_version():
 
     assert response.status_code == 200
     assert "NovaCloud Platform" in html
-    assert "v3.0.0-broken" in html
-    assert "Broken Release Test" in html
+    assert "v2.0.0" in html
+    assert "New Dashboard Released" in html
 
 
 def test_health_endpoint_returns_healthy_json():
@@ -27,7 +27,7 @@ def test_health_endpoint_returns_healthy_json():
 
     assert response.status_code == 200
     assert payload["status"] == "healthy"
-    assert payload["version"] == "3.0.0-broken"
+    assert payload["version"] == "2.0.0"
     assert "hostname" in payload
     assert "timestamp" in payload
 
